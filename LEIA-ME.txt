@@ -1,0 +1,4 @@
+DHYAS — publicação Etapa 1.3
+Extraia e substitua os arquivos HTML e JS correspondentes no GitHub. Não exclua os demais arquivos, especialmente studio.html e briefing-divulgacao-v1.8.1.html.
+Preço de segurança da capa pré-pronta: R$ 25,00. O preço online pode prevalecer: confirme o valor no Studio.
+Teste a navegação em celular e a contratação após publicar.
