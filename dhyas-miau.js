@@ -22,8 +22,8 @@
  function officialRecord(){try{const c=JSON.parse(get(OFFICIAL_KEY)||'null');return c&&official(c.code)&&Number.isFinite(c.percent)&&c.percent>=MIN&&c.percent<=MAX&&/^\d{4}$/.test(String(c.year))&&Number.isFinite(Date.parse(c.validity))?c:null}catch{return null}}
  function existingOfficial(){const c=officialRecord();return c&&Date.parse(c.validity)>Date.now()?c:null}
  function officialIssuedThisYear(){const c=officialRecord();return !!c&&String(c.year)===today().slice(0,4)}
- function incoming(){try{const q=new URLSearchParams(location.search).get('cupom');const code=normalize(q===null?sessionStorage.getItem(SESSION):q);return official(code)||(q!==null&&parse(code))?code:''}catch{return ''}}
- function remember(code){try{if(official(code))sessionStorage.setItem(SESSION,normalize(code));else sessionStorage.removeItem(SESSION)}catch{}}
+ function incoming(){try{const q=new URLSearchParams(location.search).get('cupom');const code=normalize(q===null?sessionStorage.getItem(SESSION):q);if(official(code)||parse(code)){if(q!==null)remember(code);return code}return ''}catch{return ''}}
+ function remember(code){try{if(official(code)||parse(code))sessionStorage.setItem(SESSION,normalize(code));else {sessionStorage.removeItem(SESSION);const u=new URL(location.href);if(u.searchParams.has('cupom')){u.searchParams.delete('cupom');history.replaceState(history.state,'',u.href)}}}catch{}}
  function failure(err){return err?.name==='TypeError'||err?.name==='AbortError'||err?.name==='TimeoutError'||err?.miauUnavailable===true}
  function unavailable(status){return status===408||status===502||status===503||status===504||status===500||status===521||status===522||status===523||status===524}
  async function request(url,opts){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4500);try{const response=await fetch(url,{...opts,signal:controller.signal});return response}finally{clearTimeout(timer)}}
