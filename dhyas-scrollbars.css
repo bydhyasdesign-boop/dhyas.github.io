@@ -1,15 +1,32 @@
-/* DHYAS: native scrollbars, no JS or Supabase. */
-html[data-dh-scroll]{scrollbar-color:#85002f #f5cddc;scrollbar-width:auto}
+/* dhyas v13: fixed motifs, desktop only. Native scrollbar on touch/small screens. */
+@media (min-width:781px) and (hover:hover) and (pointer:fine){
+[data-dh-scroll]{scrollbar-color:#85002f #f5cddc;scrollbar-width:auto}
 @supports selector(::-webkit-scrollbar){
-html[data-dh-scroll],html[data-dh-scroll] [data-dh-scroll]{scrollbar-color:auto;scrollbar-width:auto}
-html[data-dh-scroll]::-webkit-scrollbar,[data-dh-scroll]::-webkit-scrollbar{width:18px;height:12px}
-html[data-dh-scroll]::-webkit-scrollbar-track,[data-dh-scroll]::-webkit-scrollbar-track{background:#f5cddc;border-radius:10px}
-html[data-dh-scroll]::-webkit-scrollbar-thumb,[data-dh-scroll]::-webkit-scrollbar-thumb{background:var(--dh-scroll-image) center/100% 100% no-repeat;min-height:54px;border:1px solid transparent;border-radius:10px}
-html[data-dh-scroll]::-webkit-scrollbar-thumb:hover,[data-dh-scroll]::-webkit-scrollbar-thumb:hover{background-color:#e8b8d0}
-html[data-dh-scroll]::-webkit-scrollbar-thumb:horizontal,[data-dh-scroll]::-webkit-scrollbar-thumb:horizontal{background:#85002f;border:2px solid #f5cddc}
+[data-dh-scroll]{scrollbar-color:auto;scrollbar-width:auto}
+[data-dh-scroll]::-webkit-scrollbar{width:22px;height:14px;background:#f5cddc}
+[data-dh-scroll]::-webkit-scrollbar-track{background:#f5cddc}
+[data-dh-scroll]::-webkit-scrollbar-thumb{background-color:#85002f;background-image:var(--dh-scroll-image);background-position:center top;background-size:18px 24px;background-repeat:no-repeat;border:2px solid #f5cddc;border-radius:11px;min-height:48px}
+[data-dh-scroll]::-webkit-scrollbar-thumb:hover{background-color:#a32251}
+[data-dh-scroll]::-webkit-scrollbar-thumb:horizontal{background:#85002f;border:2px solid #f5cddc}
+[data-dh-scroll]::-webkit-scrollbar-button:single-button{display:block;width:22px;height:20px;background:#efbdce center/10px 10px no-repeat}
+[data-dh-scroll]::-webkit-scrollbar-button:vertical:decrement{background-image:url("scrollbars/up.svg?v=10")}
+[data-dh-scroll]::-webkit-scrollbar-button:vertical:increment{background-image:url("scrollbars/down.svg?v=10")}
+[data-dh-scroll]::-webkit-scrollbar-button:horizontal:decrement{background-image:url("scrollbars/left.svg?v=10")}
+[data-dh-scroll]::-webkit-scrollbar-button:horizontal:increment{background-image:url("scrollbars/right.svg?v=10")}
+[data-dh-scroll]::-webkit-scrollbar-button:double-button{display:none}
+[data-dh-scroll]::-webkit-scrollbar-corner{background:#f5cddc}
 }
-@media(forced-colors:active){html[data-dh-scroll],[data-dh-scroll]{scrollbar-color:auto}html[data-dh-scroll]::-webkit-scrollbar-thumb,[data-dh-scroll]::-webkit-scrollbar-thumb{background:ButtonText}}
-[data-dh-scroll="cat"]{--dh-scroll-image:url("scrollbars/cat.svg")}
-[data-dh-scroll="paw"]{--dh-scroll-image:url("scrollbars/paw.svg")}
-[data-dh-scroll="tail"]{--dh-scroll-image:url("scrollbars/tail.svg")}
-[data-dh-scroll="editorial"]{--dh-scroll-image:url("scrollbars/editorial.svg")}
+[data-dh-scroll="cat"]{--dh-scroll-image:url("scrollbars/cat.svg?v=10")}
+[data-dh-scroll="paw"]{--dh-scroll-image:url("scrollbars/paw.svg?v=10")}
+[data-dh-scroll="tail"]{--dh-scroll-image:url("scrollbars/tail.svg?v=10")}
+[data-dh-scroll="editorial"]{--dh-scroll-image:url("scrollbars/editorial.svg?v=10")}
+[data-dh-scroll="paw"]::-webkit-scrollbar-thumb{background-repeat:repeat-y;background-position:center top}
+[data-dh-scroll="tail"]::-webkit-scrollbar-thumb:vertical{
+ background: url("scrollbars/tail.svg?v=13") center top/18px 32px no-repeat,radial-gradient(circle at center,#85002f 0 3.45px,transparent 3.5px) center bottom/7px 7px no-repeat,linear-gradient(#85002f,#85002f) center bottom 3px/7px calc(100% - 31px) no-repeat;
+ border:0;border-radius:0;min-height:48px;
+}
+[data-dh-scroll="tail"]::-webkit-scrollbar-thumb:vertical:hover{background-color:transparent}
+[data-dh-scroll="tail"]::-webkit-scrollbar-thumb:horizontal{background:#85002f}
+[data-dh-scroll="editorial"]::-webkit-scrollbar-thumb{background-position:center center}
+}
+@media(forced-colors:active){[data-dh-scroll]{scrollbar-color:auto!important}[data-dh-scroll]::-webkit-scrollbar-thumb{background:ButtonText!important}}
