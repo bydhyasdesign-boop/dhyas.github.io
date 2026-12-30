@@ -1,0 +1,8 @@
+DHYAS — V24 | MENU CENTRALIZADO REFINADO
+Se a V23 foi instalada em todos os HTMLs (todos os nove já apontam para dhyas-nav.js), basta substituir dhyas-nav.js na raiz do GitHub.
+Se algum menu ainda mostra “Pacotes de banners” ou se nem todas as páginas receberam V23, use esta atualização cumulativa V23+V24 completa: substitua os onze arquivos HTML/JS. Não exclua os demais arquivos.
+Esta cópia cumulativa atualiza a referência de cache do menu para ?v=24 em todos os HTMLs.
+Aguarde a publicação e faça Ctrl+F5. Para testar localmente, substitua apenas dhyas-nav.js na pasta do teste V23; mantenha todos os arquivos juntos.
+Desktop: sem linhas horizontais, recuo adicional de 12 px, linha vertical com 6 px até o texto, hierarquia semibold/regular, inclinação de 6°, setas junto da palavra final.
+Mobile: cápsulas com área de toque de 44 px e setas centralizadas; respeita os menus e ações já existentes.
+Nenhuma alteração de cupom, PDF, preço, código do Cometa ou editor nesta versão.
