@@ -27648,3 +27648,5 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 try{const r=indexedDB.open('GlyphStudioLibrary4',2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('fonts'))r.result.createObjectStore('fonts',{keyPath:'id'});if(!r.result.objectStoreNames.contains('config'))r.result.createObjectStore('config')};r.onsuccess=()=>{db=r.result;let q=db.transaction('fonts').objectStore('fonts').getAll();q.onsuccess=async()=>{for(const f of q.result){try{await add(new File([f.bytes],f.name),f)}catch{}}collections();refresh();await restoreHandle();await restoreSession()}};r.onerror=()=>library()}catch{}mode('explore');refresh();
 })();
 </script></html>
+
+<script src="dhyas-cometa.js?v=19" defer></script>
