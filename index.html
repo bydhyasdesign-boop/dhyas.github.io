@@ -219,6 +219,32 @@ html.reduced,html.focus-mode{transition:none!important}
 :host([data-static]) button{transform:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.cta,.secondary,.services button{transform:none!important;transition:none!important}}
 :host([data-theme=contrast]) button:is(:hover,:active,:focus-visible){background:#fff;color:#000;border-color:#fff}
+
+/* V20 — apenas os três seletores de data do Miauversário. */
+.miau-date-native{display:none!important}
+.miau-date-trigger{position:relative;display:grid;place-items:center;width:100%;min-width:0;min-height:55px;padding:12px 24px 12px 8px;border:1px solid #C989BB;border-radius:13px;background:var(--light,#FCEBF1);color:var(--deep,#85002F);font:600 16px/1.45 Poppins,Arial,sans-serif;letter-spacing:0;text-align:center;cursor:pointer;user-select:none}
+.miau-date-trigger .miau-date-value{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.miau-date-trigger::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-65%) rotate(45deg)}
+.miau-date-trigger[aria-expanded=true]::after{transform:translateY(-25%) rotate(225deg)}
+.miau-date-trigger:focus-visible{outline:3px solid #4D1F95;outline-offset:3px}
+.miau-date-popup{position:fixed;inset:auto;margin:0;padding:5px;border:1px solid #C989BB;border-radius:14px;box-shadow:0 12px 30px #85002f24;background:#FFF0F5;color:#85002F;overflow:hidden;font:500 15px/1.4 Poppins,Arial,sans-serif;letter-spacing:0;box-sizing:border-box;z-index:10000}
+.miau-date-popup::backdrop{background:transparent;pointer-events:none}
+.miau-date-list{position:relative;max-height:var(--miau-list-height,248px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;outline:none;padding:0;margin:0;list-style:none}
+.miau-date-list::-webkit-scrollbar{display:none}
+.miau-date-popup.has-scroll .miau-date-list{padding-right:16px}
+.miau-date-option{display:block;text-align:center;padding:8px 5px;min-height:35px;border-radius:8px;cursor:pointer;user-select:none;white-space:nowrap}
+.miau-date-option[aria-selected=true]{background:#9D457F;color:#fff;font-weight:600}
+.miau-date-option.is-active:not([aria-selected=true]){background:#F1D3E3;outline:1px solid #C989BB;outline-offset:-1px}
+.miau-date-rail{position:absolute;top:8px;bottom:8px;right:4px;width:14px;cursor:pointer;touch-action:none;user-select:none}
+.miau-date-rail::before{content:"";position:absolute;left:6px;width:2px;top:7px;bottom:7px;border-radius:2px;background:#DAB2C7}
+.miau-date-cat{position:absolute;left:1px;top:0;width:12px;height:16px;line-height:0;touch-action:none;cursor:grab}
+.miau-date-cat:active{cursor:grabbing}
+.miau-date-cat svg{display:block;width:12px!important;height:16px!important;max-width:none;flex:none;aspect-ratio:3/4;pointer-events:none}
+:host([data-theme=night]) .miau-date-trigger,:host([data-theme=night]) .miau-date-popup,:host([data-theme=sepia]) .miau-date-trigger,:host([data-theme=sepia]) .miau-date-popup{background:var(--paper);color:var(--ink)}
+:host([data-theme=night]) .miau-date-option.is-active:not([aria-selected=true]),:host([data-theme=sepia]) .miau-date-option.is-active:not([aria-selected=true]){background:#F1D3E3;color:#85002F}
+:host([data-theme=contrast]) .miau-date-trigger,:host([data-theme=contrast]) .miau-date-popup{background:#000;color:#fff;border-color:#fff}
+:host([data-theme=contrast]) .miau-date-option.is-active,:host([data-theme=contrast]) .miau-date-option[aria-selected=true]{background:#fff;color:#000}
+
 </style><section class="party" id="party"><div aria-hidden="true" class="pattern"></div><div aria-hidden="true" class="fade"></div><div class="drawer">
 <div class="content" id="panel"><span class="eyebrow">UM PRESENTE DO HECTOR <span class="spark">✦</span></span><h2>Feliz Miauversário!</h2><p class="subtitle">Talvez hoje não seja seu aniversário, mas nunca é cedo demais para celebrar a sua história.</p><div class="scene idle" id="scene"></div><form id="form"><p>Quando você nasceu?</p><div class="date"><label><select aria-label="Dia" id="day" required=""><option value="">DD</option></select>DIA</label><label><select aria-label="Mês" id="month" required=""><option value="">MM</option></select>MÊS</label><label><select aria-label="Ano" id="year" required=""><option value="">AAAA</option></select>ANO</label></div><button class="cta" type="submit">Descobrir meu presente</button></form><p class="status" hidden="" id="status" role="status"></p><div class="result" hidden="" id="result"><strong id="discount"></strong><div class="code" id="code" tabindex="0" style="user-select:all"></div><p id="miauLocalNote" class="note" hidden></p><div class="actions"><button class="secondary" id="copy">Copiar meu cupom</button><button aria-controls="choices" aria-expanded="false" class="cta" id="choose">Montar orçamento com meu desconto</button></div><div hidden="" id="choices"><div class="services"><button data-service="Capas">Capas</button><button data-service="Diagramação">Diagramação</button><button data-service="Pacotes de banners">Pacotes de banners</button><button data-service="Conteúdo A+">Conteúdo A+</button></div><p hidden="" id="handoff" role="status"></p></div></div><p class="note">Sem cadastro. Só carinho e patinhas.</p></div></div></section><template id="cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" width="600" height="650" role="img" aria-labelledby="title">
 <title id="title">Hector Doido comemora o Miauversário</title>
@@ -235,6 +261,112 @@ html.reduced,html.focus-mode{transition:none!important}
 <g id="sparkles" fill="#EA407F"><path d="M472 174 Q476 193 493 197 Q476 201 472 220 Q468 201 451 197 Q468 193 472 174Z"/><path d="M112 318 Q115 331 128 334 Q115 337 112 350 Q109 337 96 334 Q109 331 112 318Z"/></g>
 <g id="cake" stroke="#85002f" stroke-width="3" stroke-linejoin="round"><ellipse cx="300" cy="573" rx="115" ry="12" fill="#FFC396" opacity=".45" stroke="none"/><rect x="205" y="480" width="190" height="85" rx="18" fill="#F5B7D2"/><path d="M205 502 Q220 520 235 502 T265 502 T295 502 T325 502 T355 502 T385 502 L395 490 V480 Q395 468 380 468 H220 Q205 468 205 480Z" fill="#FFF3EA"/><path d="M220 545 H380" stroke="#EA407F" stroke-width="5" stroke-dasharray="5 13" stroke-linecap="round"/><g><rect x="245" y="434" width="10" height="35" rx="3" fill="#73CB8F"/><path d="M245 444 l10 6 M245 455 l10 6" stroke="#D5EFDD" stroke-width="3"/><path class="flame" d="M250 431 Q235 421 250 400 Q265 421 250 431Z" fill="#FE862D" stroke="none"/><path class="smoke" d="M250 431 q-15 -12 0 -23 t0 -22" fill="none" stroke="#C989BB" stroke-width="3"/></g><g><rect x="295" y="434" width="10" height="35" rx="3" fill="#73CB8F"/><path d="M295 444 l10 6 M295 455 l10 6" stroke="#D5EFDD" stroke-width="3"/><path class="flame" d="M300 431 Q285 421 300 400 Q315 421 300 431Z" fill="#FE862D" stroke="none"/><path class="smoke" d="M300 431 q-15 -12 0 -23 t0 -22" fill="none" stroke="#C989BB" stroke-width="3"/></g><g><rect x="345" y="434" width="10" height="35" rx="3" fill="#73CB8F"/><path d="M345 444 l10 6 M345 455 l10 6" stroke="#D5EFDD" stroke-width="3"/><path class="flame" d="M350 431 Q335 421 350 400 Q365 421 350 431Z" fill="#FE862D" stroke="none"/><path class="smoke" d="M350 431 q-15 -12 0 -23 t0 -22" fill="none" stroke="#C989BB" stroke-width="3"/></g></g><g id="celebration-sign"><rect x="135" y="526" width="330" height="97" rx="22" fill="#FFF3EA" stroke="#85002F" stroke-width="3"/><text x="300" y="565" font-family="Comfortaa,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#85002F">Feliz Miauversário!</text><text x="300" y="595" font-family="Poppins,Arial,sans-serif" font-size="16" text-anchor="middle" fill="#783C17">Seu presente chegou! ♡</text></g></svg></template></template><script>(()=>{const host=document.getElementById("miauHost"),root=host.attachShadow({mode:"open"});root.append(document.getElementById("miauTemplate").content.cloneNode(true));
 const $=id=>root.getElementById(id),scene=$('scene'),party=$('party');let timer=null,code='';const isReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.matches('.reduced,.focus-mode');const cat=$('cat').innerHTML;function loadCat(){scene.innerHTML=cat;scene.classList.add('idle')}loadCat();const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]))};const add=(e,v,t)=>e.add(new Option(t,v));for(let y=today().year;y>=1900;y--)add($('year'),y,y);['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'].forEach((m,i)=>add($('month'),i+1,m));function days(){let old=$('day').value;$('day').length=1;let n=$('month').value?new Date(+$('year').value||2000,+$('month').value,0).getDate():31;for(let i=1;i<=n;i++)add($('day'),i,String(i).padStart(2,'0'));if(+old<=n)$('day').value=old}days();$('month').onchange=days;$('year').onchange=days;
+// V20 — seletor desktop com o gatinho original, isolado no Shadow DOM.
+function installMiauDatePickers(){
+ const media=matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine) and (forced-colors: none)');
+ const selects=['day','month','year'].map(id=>$(id));
+ const popup=document.createElement('div');
+ if(typeof popup.showPopover!=='function'||selects.some(s=>!s))return;
+ popup.className='miau-date-popup';popup.setAttribute('popover','manual');popup.hidden=true;
+ const list=document.createElement('div');list.id='miau-date-list-v20';list.className='miau-date-list';list.setAttribute('role','listbox');
+ const rail=document.createElement('div');rail.className='miau-date-rail';rail.setAttribute('aria-hidden','true');rail.hidden=true;
+ const thumb=document.createElement('div');thumb.className='miau-date-cat';thumb.innerHTML="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 18 24\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#85002f\" d=\"M0 24V2Q0 0 2 2L9 7 16 2Q18 0 18 2V24Z\"/><path fill=\"#f3a6c3\" d=\"M3 4v6l4-3zm12 0v6l-4-3z\"/><g fill=\"#fff4f7\"><circle cx=\"5\" cy=\"14\" r=\"1.5\"/><circle cx=\"13\" cy=\"14\" r=\"1.5\"/></g><path d=\"M7 19q2 3 4 0\" fill=\"none\" stroke=\"#fff4f7\"/></svg>";
+ rail.append(thumb);popup.append(list,rail);root.append(popup);
+ let enabled=false,failed=false,opened=null,active=-1,search='',searchAt=0,drag=null;
+ const fields=[];
+ const options=()=>opened?Array.from(opened.select.options):[];
+ function updateField(f){const o=f.select.options[f.select.selectedIndex];f.value.textContent=o?.textContent||f.select.options[0]?.textContent||'';}
+ function syncFields(){fields.forEach(updateField)}
+ function updateRail(){if(!opened)return;const overflow=list.scrollHeight-list.clientHeight;rail.hidden=overflow<=1;popup.classList.toggle('has-scroll',overflow>1);if(overflow>1){const travel=Math.max(0,rail.clientHeight-thumb.offsetHeight);thumb.style.transform='translateY('+Math.max(0,Math.min(travel,list.scrollTop/overflow*travel))+'px)'}}
+ function position(){
+  if(!opened)return;
+  if(host.hidden||$('form').hidden||!opened.trigger.getClientRects().length){close();return}
+  const r=opened.trigger.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  if(r.bottom<=0||r.top>=vh||r.right<=0||r.left>=vw){close();return}
+  const above=r.top-8,below=vh-r.bottom-8,up=below<230&&above>below;
+  const height=Math.max(45,Math.min(248,(up?above:below)-12));
+  const width=Math.min(vw-16,Math.max(r.width,opened.select.id==='month'?155:100));
+  popup.style.setProperty('--miau-list-height',height+'px');popup.style.width=width+'px';
+  popup.style.left=Math.max(8,Math.min(vw-width-8,r.left))+'px';
+  popup.style.top=(up?Math.max(8,r.top-6-popup.offsetHeight):r.bottom+6)+'px';
+  updateRail();
+ }
+ function renderOptions(){
+  if(!opened)return;list.replaceChildren();
+  list.setAttribute('aria-label',opened.select.getAttribute('aria-label'));
+  options().forEach((o,i)=>{const el=document.createElement('div');el.className='miau-date-option';el.id='miau-date-opt-v20-'+i;el.dataset.index=String(i);el.setAttribute('role','option');el.setAttribute('aria-selected',String(i===opened.select.selectedIndex));el.textContent=o.textContent;list.append(el);});
+ }
+ function setActive(i,ensure=true){
+  if(!opened)return;const max=options().length-1;if(max<0)return;active=Math.max(0,Math.min(max,i));
+  Array.from(list.children).forEach((el,j)=>el.classList.toggle('is-active',j===active));
+  const el=list.children[active];opened.trigger.setAttribute('aria-activedescendant',el.id);
+  if(ensure){if(el.offsetTop<list.scrollTop)list.scrollTop=el.offsetTop;else if(el.offsetTop+el.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=el.offsetTop+el.offsetHeight-list.clientHeight;}
+  updateRail();
+ }
+ function close(){
+  if(!opened)return;const f=opened;opened=null;drag=null;active=-1;search='';
+  f.trigger.setAttribute('aria-expanded','false');f.trigger.removeAttribute('aria-activedescendant');
+  if(popup.matches(':popover-open'))popup.hidePopover();popup.hidden=true;
+ }
+ function open(f){
+  if(!enabled)return;if(opened===f){close();return}close();opened=f;search='';popup.hidden=false;
+  renderOptions();try{popup.showPopover()}catch(error){failed=true;toggle();f.select.focus({preventScroll:true});console.warn('Miauversário: menu nativo restaurado.',error);return}f.trigger.setAttribute('aria-expanded','true');
+  position();if(!opened)return;list.scrollTop=0;setActive(f.select.selectedIndex>0?f.select.selectedIndex:1);
+  updateRail();
+ }
+ function choose(i){
+  if(!opened||!options()[i])return;const f=opened;f.select.selectedIndex=i;
+  f.select.dispatchEvent(new Event('input',{bubbles:true}));f.select.dispatchEvent(new Event('change',{bubbles:true}));
+  syncFields();close();f.trigger.focus({preventScroll:true});
+ }
+ function keys(e,f){
+  if(!enabled)return;
+  const wasOpen=opened===f,k=e.key;
+  if(k==='Tab'){close();return}
+  if(k==='Escape'){if(wasOpen){e.preventDefault();e.stopPropagation();close()}return}
+  if(k==='Enter'||k===' '){e.preventDefault();e.stopPropagation();if(wasOpen)choose(active);else open(f);return}
+  if(['ArrowDown','ArrowUp','Home','End','PageDown','PageUp'].includes(k)){
+   e.preventDefault();e.stopPropagation();if(!wasOpen){open(f);if(k==='Home')setActive(0);if(k==='End')setActive(options().length-1);return}
+   if(k==='Home')setActive(0);else if(k==='End')setActive(options().length-1);else setActive(active+({ArrowDown:1,ArrowUp:-1,PageDown:6,PageUp:-6}[k]||0));return
+  }
+  if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();if(!wasOpen)open(f);if(!opened)return;
+   const now=Date.now();search=now-searchAt>650?k:search+k;searchAt=now;
+   const normalize=v=>v.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+   const q=normalize(search);const i=options().findIndex((o,j)=>j>0&&normalize(o.textContent).startsWith(q));if(i>=0)setActive(i);
+  }
+ }
+ for(const select of selects){
+  const trigger=document.createElement('span');trigger.className='miau-date-trigger';trigger.hidden=true;trigger.tabIndex=0;trigger.setAttribute('role','combobox');trigger.setAttribute('aria-label',select.getAttribute('aria-label'));trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',list.id);trigger.setAttribute('aria-required','true');
+  const value=document.createElement('span');value.className='miau-date-value';trigger.append(value);select.before(trigger);
+  const f={select,trigger,value,tabindex:select.getAttribute('tabindex')};fields.push(f);
+  trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();trigger.focus({preventScroll:true});open(f)});
+  trigger.addEventListener('keydown',e=>keys(e,f));
+  select.addEventListener('change',()=>{syncFields();if(opened&&opened.select!==select)close()});
+  select.addEventListener('invalid',e=>{if(!enabled)return;e.preventDefault();const first=fields.find(x=>!x.select.validity.valid);if(first===f){close();f.trigger.focus();message('Complete o '+select.getAttribute('aria-label').toLocaleLowerCase('pt-BR')+' da sua data de nascimento.')}});
+ }
+ list.addEventListener('pointerdown',e=>{if(e.target.closest('[data-index]'))e.preventDefault()});
+ list.addEventListener('click',e=>{const o=e.target.closest('[data-index]');if(o)choose(+o.dataset.index)});
+ list.addEventListener('pointermove',e=>{const o=e.target.closest('[data-index]');if(o&&+o.dataset.index!==active)setActive(+o.dataset.index,false)});
+ list.addEventListener('scroll',updateRail,{passive:true});
+ function moveThumb(y){if(!opened)return;const rect=rail.getBoundingClientRect(),travel=Math.max(1,rect.height-thumb.offsetHeight);const ratio=Math.max(0,Math.min(1,(y-rect.top-(drag?.offset??thumb.offsetHeight/2))/travel));list.scrollTop=ratio*(list.scrollHeight-list.clientHeight);updateRail()}
+ rail.addEventListener('pointerdown',e=>{if(!opened||e.button!==0)return;e.preventDefault();const r=thumb.getBoundingClientRect();drag={id:e.pointerId,offset:thumb.contains(e.target)?e.clientY-r.top:thumb.offsetHeight/2};rail.setPointerCapture(e.pointerId);moveThumb(e.clientY)});
+ rail.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)moveThumb(e.clientY)});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(type,()=>{drag=null});
+ document.addEventListener('pointerdown',e=>{if(!opened)return;const path=e.composedPath();if(!path.includes(popup)&&!path.includes(opened.trigger))close()},true);
+ window.addEventListener('resize',position,{passive:true});window.addEventListener('scroll',position,{passive:true});
+ new MutationObserver(()=>{if(host.hidden||$('form').hidden)close()}).observe(host,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(()=>{if($('form').hidden)close()}).observe($('form'),{attributes:true,attributeFilter:['hidden']});
+ function toggle(){
+  enabled=media.matches&&!failed;
+  if(!enabled)close();
+  for(const f of fields){f.trigger.hidden=!enabled;f.select.classList.toggle('miau-date-native',enabled);if(enabled){f.select.setAttribute('aria-hidden','true');f.select.tabIndex=-1}else{f.select.removeAttribute('aria-hidden');if(f.tabindex===null)f.select.removeAttribute('tabindex');else f.select.setAttribute('tabindex',f.tabindex)}}
+  syncFields();
+ }
+ toggle();media.addEventListener('change',toggle);
+}
+try{installMiauDatePickers()}catch(error){console.warn('Miauversário: seletores nativos preservados.',error);root.querySelectorAll('.miau-date-trigger,.miau-date-popup').forEach(el=>el.remove());root.querySelectorAll('.miau-date-native').forEach(el=>{el.classList.remove('miau-date-native');el.removeAttribute('aria-hidden');el.removeAttribute('tabindex')})}
+
+
 function message(t){$('status').textContent=t;$('status').hidden=false}function finish(){timer=null;$('status').hidden=true;$('result').hidden=false;$('copy').focus({preventScroll:true})}let pending=false;
 $('form').onsubmit=async e=>{
   e.preventDefault();e.stopPropagation();if(pending)return;
