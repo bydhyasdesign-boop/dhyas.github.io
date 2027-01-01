@@ -20,6 +20,8 @@ h1{font-family:Comfortaa,Nunito,system-ui,sans-serif;color:var(--roxo);font-size
 .contact a{color:var(--roxo);font-weight:650;text-decoration:underline;text-underline-offset:3px}.footer{text-align:center;margin-top:20px;color:#75576b;font-size:12px}.footer a{color:var(--roxo);text-decoration:none}
 [hidden]{display:none!important}
 @media(max-width:375px){.inside{padding:18px}.capsula button{padding:11px 12px}.capsula input{padding:11px 12px}}
+
+.choices{margin:0;padding:0;border:0;display:grid;gap:9px}.choices legend{font-weight:700;color:var(--roxo);font-size:14px;margin-bottom:10px}.choice{border:1px solid #e5c7d3;border-radius:13px;padding:12px 13px;background:#fff8f4;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14px}.choice:has(input:checked){border-color:var(--roxo);background:#f6e9f0}.choice input,.include input{accent-color:var(--roxo);width:17px;height:17px;flex:none;cursor:pointer}.include{display:flex;align-items:center;gap:9px;margin:17px 0;color:#60465c;font-size:14px;cursor:pointer}.message-label{display:block;text-align:left;font-size:14px;font-weight:750;color:var(--roxo);margin:17px 0 9px}.message-preview{width:100%;min-height:132px;font:inherit;font-size:14px;line-height:1.5;resize:vertical;border:1px solid var(--borda);background:#fff6f7;border-radius:12px;padding:12px;color:#252125}.message-preview:focus-visible{outline:2px solid var(--roxo);outline-offset:1px}.whats-button{min-height:48px;background:#235945;border-radius:11px;display:flex;justify-content:center;align-items:center;gap:9px;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:12px;margin-top:17px;font-size:14px}.whats-button:hover{background:#1b4737}.whats-button svg{width:20px;height:20px;flex:none}.return-link{display:block;margin-top:17px;text-align:center;font-size:13px;color:var(--roxo);text-underline-offset:3px}.manual-copy{text-align:center;margin:8px auto 0;display:block;color:var(--roxo);background:transparent;border:0;font:inherit;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:7px 12px}.muted-help{font-size:12px;line-height:1.45;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -32,7 +34,7 @@ h1{font-family:Comfortaa,Nunito,system-ui,sans-serif;color:var(--roxo);font-size
 <p class="intro" id="intro">Copie o código e cole no aplicativo do seu banco.</p>
 <p class="notice" id="notice" hidden></p>
 <hr class="divider">
-<div class="meta" id="meta" hidden>
+<div id="pixView"><div class="meta" id="meta" hidden>
 <span id="ref"></span><span id="amount"></span>
 </div>
 <div id="copyArea" hidden>
@@ -41,10 +43,33 @@ h1{font-family:Comfortaa,Nunito,system-ui,sans-serif;color:var(--roxo);font-size
 <input id="pix" readonly autocomplete="off" spellcheck="false" type="text" aria-label="Código Pix completo">
 <button id="copy" type="button" disabled><svg aria-hidden="true" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="10" height="14" rx="2"/><path d="M12 4V3a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span id="copyLabel">Copiar</span></button>
 </div>
-<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="status" id="status" role="status" aria-live="polite"></p><button class="manual-copy" id="selectPix" type="button">Selecionar código manualmente</button>
 </div>
 <p class="helper" id="helper"></p>
-<div class="contact"><a href="https://wa.me/5562982146871" rel="noopener noreferrer">Conversar com a Dhyas</a><a id="demoLink" hidden href="#demo=1">Testar demonstração</a></div>
+<div class="contact"><a id="contactLink" href="?contato=1" rel="noopener noreferrer">Conversar com a Dhyas</a><a id="demoLink" hidden href="?demo=1">Testar demonstração</a></div>
+</div>
+<div id="contactView" hidden>
+<div class="meta" id="contactMeta" hidden><span id="contactRef"></span></div>
+<form id="contactForm">
+<fieldset class="choices" id="generalChoices" hidden>
+<legend>Como podemos te ajudar?</legend>
+<label class="choice"><input type="radio" name="assunto" value="orcamento">Solicitar orçamento</label>
+<label class="choice"><input type="radio" name="assunto" value="duvidas">Tirar dúvidas</label>
+</fieldset>
+<fieldset class="choices" id="quoteChoices" hidden>
+<legend>Como podemos te ajudar?</legend>
+<label class="choice"><input type="radio" name="assunto" value="duvidas">Tenho algumas dúvidas</label>
+<label class="choice"><input type="radio" name="assunto" value="alterar">Gostaria de alterar meu pedido</label>
+<label class="choice"><input type="radio" name="assunto" value="contratar">Quero contratar os serviços</label>
+</fieldset>
+<label class="include" id="includeWrap" hidden><input type="checkbox" id="includeSummary" checked>Incluir resumo do orçamento</label>
+<label class="message-label" for="messagePreview">Sua mensagem para a Dhyas</label>
+<textarea id="messagePreview" class="message-preview" rows="6" maxlength="2500" spellcheck="true"></textarea>
+<p class="muted-help">A mensagem é editável. Você poderá conferir e enviar no próprio WhatsApp.</p>
+<a id="sendWhats" class="whats-button" href="https://wa.me/5562982146871" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.7a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.3-4.5a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.2 8.2c.6 3.5 2.5 5.4 6 6l1.3-1.4-2-.9-.9.8c-1.2-.6-2.1-1.5-2.7-2.7l.8-.9-.9-2Z"/></svg>Conversar pelo WhatsApp</a>
+</form>
+<a id="backPix" class="return-link" hidden href="?demo=1">Voltar ao Pix Copia e Cola</a>
+</div>
 </div>
 </section>
 <p class="footer">Com carinho, Gabriel e sua humana. <a href="https://bydhyasdesign-boop.github.io/dhyas.github.io/">Dhyas</a></p>
@@ -88,7 +113,7 @@ function inspectStaticPix(value,allowedKeys){
   const bytes=encoder.encode(value);
   if(bytes.length>1024||!/^6304[0-9a-fA-F]{4}$/.test(decoder.decode(bytes.slice(-8))))fail("Código incompleto ou inválido.");
   const fields=parseTLV(bytes);
-  if([...fields.keys()].at(-1)!=="63"||crc16(bytes.slice(0,-4))!==content(fields,"63").toUpperCase())fail("Não foi possível conferir a integridade do código.");
+  if([...fields.keys()].slice(-1)[0]!=="63"||crc16(bytes.slice(0,-4))!==content(fields,"63").toUpperCase())fail("Não foi possível conferir a integridade do código.");
   if(content(fields,"00")!=="01"||content(fields,"53")!=="986"||content(fields,"58")!=="BR"||content(fields,"01")==="12")fail("Este formato de Pix não é aceito nesta página.");
   if(!/^\d{4}$/.test(content(fields,"52"))||!content(fields,"59")||!content(fields,"60"))fail("Dados de pagamento incompletos.");
   // Rejeitar outras contas de pagamento e múltiplos templates de conta para evitar destino ambíguo.
@@ -105,10 +130,15 @@ function inspectStaticPix(value,allowedKeys){
   if(!/^[A-Za-z0-9]{1,25}$/.test(txid))fail("Identificador do orçamento inválido.");
   return {amount,txid};
 }
-function readPageState(hash,protocol,keys){
+function readPageState(hash,protocol,keys,search=""){
+  // Query string only allows fictitious demo / general navigation, never payment payload.
+  const query=new URLSearchParams(search);
+  const fragment=new URLSearchParams(hash.replace(/^#/,""));
+  if(!hash && query.getAll("demo").length===1 && query.get("demo")==="1"&&!query.has("pix")&&!query.has("contato"))
+    return {kind:"demo",code:DEMO};
   try{
     const params=new URLSearchParams(hash.replace(/^#/,""));
-    if((protocol==="file:"&&!hash)||(params.get("demo")==="1"&&!params.has("pix")&&params.getAll("demo").length===1))
+    if((protocol==="file:"&&!hash&&!search)||(params.get("demo")==="1"&&!params.has("pix")&&params.getAll("demo").length===1))
       return {kind:"demo",code:DEMO};
     if(params.getAll("pix").length!==1)return {kind:"missing"};
     if(params.has("demo"))return {kind:"error",message:"Link de pagamento inválido."};
@@ -118,11 +148,73 @@ function readPageState(hash,protocol,keys){
     return {kind:"ready",code,...data};
   }catch(e){return {kind:"error",message:e.message||"Código inválido."};}
 }
+const DEMO_SUMMARY="• Capas\n• Diagramação\n• Social media\n• Conteúdo Amazon A+\nTotal: R$ 462,60 (amostra)";
+const BUSINESS_WHATS="https://wa.me/5562982146871";
+const contactForm=$("contactForm");
+const generalInputs=[...$("generalChoices").querySelectorAll("input")];
+const quoteInputs=[...$("quoteChoices").querySelectorAll("input")];
+function getContactState(hash,search){
+  const frag=new URLSearchParams(hash.replace(/^#/,"")),query=new URLSearchParams(search);
+  // Fragment is authoritative if present. Query mode supports demo/general only; no quote summary or Pix data in query.
+  const p=hash?frag:query;
+  if(p.getAll("contato").length!==1||p.get("contato")!=="1")return null;
+  if(p.getAll("demo").length===1&&p.get("demo")==="1")return {kind:"contact",demo:true,ref:"DH-AMOSTRA",summary:DEMO_SUMMARY};
+  const ref=hash&&p.getAll("ref").length===1&&/^[A-Za-z0-9-]{1,40}$/.test(p.get("ref"))?p.get("ref"):"";
+  const raw=hash&&ref&&p.getAll("resumo").length===1?p.get("resumo"):"";
+  // Quote data is draft text only, not proof of price or of a confirmed purchase.
+  const summary=raw.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"").slice(0,1000);
+  return {kind:"contact",demo:false,ref,summary};
+}
+function composeContactMessage(info,choice,includeSummary){
+  const greeting=info.demo?"Olá, Dhyas! 💜 (Mensagem de demonstração)":"Olá, Dhyas! 💜";
+  const actions=info.ref?{
+    duvidas:"Tenho algumas dúvidas sobre meu orçamento.",
+    alterar:"Gostaria de solicitar algumas alterações no meu pedido.",
+    contratar:"Gostaria de conversar sobre a contratação dos serviços."
+  }:{orcamento:"Gostaria de solicitar um orçamento para meu projeto.",duvidas:"Tenho algumas dúvidas sobre os serviços da Dhyas."};
+  let result=greeting+"\n"+(actions[choice]||actions.duvidas);
+  if(info.ref)result+="\n\nOrçamento: "+info.ref;
+  if(includeSummary&&info.summary)result+="\n\n"+info.summary;
+  return result;
+}
+function updateWhatsLink(){
+  const message=$("messagePreview").value;
+  $("sendWhats").href=BUSINESS_WHATS+"?text="+encodeURIComponent(message);
+}
+function refreshContactMessage(){
+  if(state.kind!=="contact")return;
+  const inputs=state.ref?quoteInputs:generalInputs;
+  const choice=inputs.find(x=>x.checked)?.value||(state.ref?"duvidas":"orcamento");
+  $("messagePreview").value=composeContactMessage(state,choice,$("includeSummary").checked&&!$("includeWrap").hidden);
+  updateWhatsLink();
+}
+function showContact(info){
+  $("title").textContent="Vamos conversar?";
+  document.title="Conversar com a Dhyas";
+  $("intro").textContent="Escolha o assunto e envie sua mensagem pelo WhatsApp.";
+  $("notice").hidden=!info.demo;
+  if(info.demo)$("notice").textContent="Amostra visual · não representa um pedido real";
+  $("contactMeta").hidden=!info.ref;$("contactRef").textContent=info.ref?"Orçamento "+info.ref:"";
+  $("generalChoices").hidden=!!info.ref;$("quoteChoices").hidden=!info.ref;
+  for(const input of [...generalInputs,...quoteInputs]){input.disabled=info.ref?generalInputs.includes(input):quoteInputs.includes(input);input.checked=false;}
+  (info.ref?quoteInputs:generalInputs)[0].checked=true;
+  $("includeWrap").hidden=!info.summary;$("includeSummary").checked=!!info.summary;
+  $("backPix").hidden=!info.demo;
+  $("backPix").href="?demo=1";
+  refreshContactMessage();
+}
 let state={kind:"missing"};
 let revision=0;
 function render(){
-  const current=++revision;
-  state=readPageState(location.hash,location.protocol,CONFIG.allowedPixKeys);
+  ++revision;
+  const contact=getContactState(location.hash,location.search);
+  $("pixView").hidden=!!contact;$("contactView").hidden=!contact;
+  if(contact){state=contact;showContact(contact);return;}
+  $("title").textContent="Pix Copia e Cola";document.title="Pix Copia e Cola | Dhyas";
+  state=readPageState(location.hash,location.protocol,CONFIG.allowedPixKeys,location.search);
+  // Keep the conversation route in the same file and preserve only the quote reference.
+  $("contactLink").href=state.kind==="demo"?"?contato=1&demo=1":state.kind==="ready"?"?contato=1#contato=1&ref="+encodeURIComponent(state.txid):"?contato=1";
+
   $("status").textContent="";$("status").dataset.error="false";
   $("copyLabel").textContent="Copiar";
   $("pix").value="";
@@ -181,10 +273,18 @@ async function copyPix(){
     setTimeout(()=>{if(token===revision)$("copyLabel").textContent="Copiar";},2000);
   }else{
     $("status").dataset.error="true";
-    $("status").textContent="Não foi possível copiar automaticamente. Selecione o código e use a opção Copiar do seu dispositivo.";
+    $("status").textContent="Não foi possível copiar automaticamente. Toque em Selecionar código e use a opção Copiar do seu dispositivo.";
   }
 }
 $("copy").addEventListener("click",copyPix);
+$("selectPix").addEventListener("click",()=>{
+  if(state.kind!=="demo"&&state.kind!=="ready")return;
+  $("pix").focus();$("pix").select();$("pix").setSelectionRange(0,$("pix").value.length);
+  $("status").dataset.error="false";$("status").textContent="Código selecionado. Mantenha pressionado e escolha Copiar, se necessário.";
+});
+contactForm.addEventListener("change",event=>{if(event.target.name==="assunto"||event.target.id==="includeSummary")refreshContactMessage();});
+contactForm.addEventListener("submit",event=>event.preventDefault());
+$("messagePreview").addEventListener("input",updateWhatsLink);
 window.addEventListener("hashchange",render);
 render();
 </script>
