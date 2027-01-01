@@ -134,6 +134,9 @@ function readPageState(hash,protocol,keys,search=""){
   // Query string only allows fictitious demo / general navigation, never payment payload.
   const query=new URLSearchParams(search);
   const fragment=new URLSearchParams(hash.replace(/^#/,""));
+  // Administrative publication check: no real payment code or customer data is used.
+  if(query.getAll("verificar").length===1&&query.get("verificar")==="1"&&fragment.getAll("pix").length===1&&fragment.get("pix")==="teste")
+    return {kind:"verification",enabled:keys.length>0};
   if(!hash && query.getAll("demo").length===1 && query.get("demo")==="1"&&!query.has("pix")&&!query.has("contato"))
     return {kind:"demo",code:DEMO};
   try{
@@ -225,6 +228,12 @@ function render(){
   $("demoLink").hidden=true;
   $("intro").textContent="Copie o código e cole no aplicativo do seu banco.";
   switch(state.kind){
+    case "verification":
+      $("title").textContent="Verificação da página Pix";document.title="Verificação Pix | Dhyas";
+      $("intro").textContent=state.enabled?"Página Pix habilitada.":"A página de pagamento ainda não está habilitada.";
+      $("notice").hidden=false;$("notice").textContent="Verificação da publicação · versão 15";
+      $("helper").textContent=state.enabled?"A página publicada possui uma chave autorizada. Teste a cópia usando o PDF do seu orçamento e confira o recebedor e o valor no aplicativo do banco. Nenhuma cobrança foi gerada nesta verificação.":"Gere o pix.html autorizado no gerador privado e substitua o arquivo pix.html do GitHub. Aguarde a publicação e verifique novamente.";
+      return;
     case "demo":
       $("notice").hidden=false; $("notice").textContent="Amostra visual · não efetue pagamento";
       $("intro").textContent="Experimente a cópia com um código fictício.";
@@ -243,7 +252,7 @@ function render(){
       return;
     case "unconfigured":
       $("intro").textContent="A página de pagamento ainda não está habilitada.";
-      $("helper").textContent="Por segurança, nenhum código de pagamento real será copiado nesta etapa. Fale com a Dhyas.";
+      $("helper").textContent="Por enquanto, use o QR Code ou o código completo disponível no seu PDF. Se precisar, fale com a Dhyas.";
       $("demoLink").hidden=false;
       return;
     default:
